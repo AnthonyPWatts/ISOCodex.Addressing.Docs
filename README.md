@@ -14,28 +14,33 @@ cd ISOCodex.Addressing.Docs
 dotnet run --project samples/DynamicAddressFormDemo --no-launch-profile --urls http://localhost:5001
 ```
 
-[Browse all runnable examples](samples/README.md). They use published NuGet packages and need no private repository access.
+[Browse all runnable examples](samples/README.md), including the [typed extension and DTO example](samples/CountryAddressExtensionsDemo/README.md). The examples restore their packages from NuGet.org.
 
 Open [the address form](http://localhost:5001/?CountryCode=ES&SampleId=es-valid) and switch between the supplied scenarios.
 
 ## Install
 
-Current release: **2.1.1**. [View on NuGet](https://www.nuget.org/packages/ISOCodex.Addressing/2.1.1).
+[View Addressing 2.2.0 on NuGet](https://www.nuget.org/packages/ISOCodex.Addressing/2.2.0).
 
 ```powershell
-dotnet add package ISOCodex.Addressing --version 2.1.1
+dotnet add package ISOCodex.Addressing --version 2.2.0
 ```
 
 ## What it provides
 
 - Shared country identity from ISOCodex.Countries.
 - Structured validation issues, country-specific formatting and form metadata.
-- Country packs for Brazil, Canada, France, Germany, Great Britain, India, Ireland, Italy, Mexico, Spain and the United States.
+- Country packs for Brazil, Canada, Czechia, France, Germany, Great Britain, India, Ireland, Italy, Mexico, Spain and the United States.
+- Optional GB and Czech address identifiers and numbering components.
 - Validation of documented address rules; no claim of delivery verification.
+
+**Upgrading from 2.1.1?** The original constructor still works. Default System.Text.Json deserialisation of `Address` now throws `NotSupportedException`. See the [DTO mapping guide](docs/address-extensions.md) before upgrading.
 
 ## Documentation
 
 - [Consumer guide](docs/usage.md)
+- [Typed address extensions](docs/address-extensions.md)
+- [Czechia package](docs/packages/ISOCodex.Addressing.Czechia.md)
 - [Framework compatibility and verification](docs/compatibility.md)
 - [Release notes](CHANGELOG.md)
 - [Questions, bug reports and feature requests](https://github.com/AnthonyPWatts/ISOCodex.Addressing.Docs/issues)

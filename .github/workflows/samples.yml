@@ -11,11 +11,12 @@ jobs:
   verify:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - name: Verify published-package examples
+      # Includes CountryAddressExtensionsDemo; its public restore is a merge gate for 2.2.0.
+      - name: Verify published-package examples and extension round trips
         shell: pwsh
         run: ./eng/verify-samples.ps1
       - name: Upload verification evidence

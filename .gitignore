@@ -58,6 +58,8 @@
 !/samples/FrameworkCompatibilityDemo/Program.cs
 !/samples/FrameworkCompatibilityDemo/README.md
 !/samples/FrameworkCompatibilityDemo/verify.ps1
+!/samples/CountryAddressExtensionsDemo/CountryAddressExtensionsDemo.csproj
+!/samples/CountryAddressExtensionsDemo/Program.cs
 !/samples/README.md
 
 # Generated files and local state never belong in the public checkout.

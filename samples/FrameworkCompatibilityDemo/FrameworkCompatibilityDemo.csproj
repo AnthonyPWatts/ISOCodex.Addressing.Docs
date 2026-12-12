@@ -13,12 +13,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ISOCodex.Countries" Version="1.1.1" />
-    <PackageReference Include="ISOCodex.Addressing" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.Spain" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.France" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.Ireland" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Currency" Version="1.1.1" />
+    <PackageReference Include="ISOCodex.Countries" Version="1.1.2" />
+    <PackageReference Include="ISOCodex.Addressing" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.Spain" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.France" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.Ireland" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Currency" Version="1.1.2" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 </Project>

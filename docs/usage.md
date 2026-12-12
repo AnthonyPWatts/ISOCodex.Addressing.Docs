@@ -2,7 +2,7 @@
 
 # ISOCodex.Addressing
 
-Version 2.1.1 targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET, replacing the redundant `netstandard2.1` asset. The matching core requires ISOCodex.Countries 1.1.1 or later.
+This package targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET. The core library requires `ISOCodex.Countries` 1.1.1 or later.
 
 `ISOCodex.Addressing` provides a small .NET domain model for postal addresses plus registries for country-specific formatting, validation, and profile metadata supplied by country packages.
 
@@ -463,7 +463,7 @@ Keep this metadata outside the `Address` value object. It belongs to the consumi
 
 ## JSON serialization guidance
 
-`Address` is a domain model that contains value objects. If you serialize it directly with `System.Text.Json`, `PostalCode` and `CountryCode` are represented by their object properties:
+`Address` is a domain model that contains value objects. With default `System.Text.Json` and camel-case naming, direct serialisation of an address without an extension produces nested value-object properties (2.2.0 also emits `extension: null`):
 
 ```json
 {
@@ -472,9 +472,12 @@ Keep this metadata outside the `Address` value object. It belongs to the consumi
   "city": "London",
   "stateOrProvince": null,
   "postalCode": { "code": "SW1A 2AA" },
-  "countryCode": { "value": "GB" }
+  "countryCode": { "value": "GB" },
+  "extension": null
 }
 ```
+
+Direct deserialisation is not a round-trip contract. In 2.1.1, default .NET 10 System.Text.Json selected the single Address constructor but reconstructed default PostalCode/CountryCode values. In 2.2.0 the two public constructors cause NotSupportedException; a non-null Extension serialises only its interface CountryCode, losing concrete fields. Use the typed extension guide for explicit DTO mapping.
 
 For public APIs or storage contracts that should expose scalar strings, map to an application DTO with `postalCode` and `countryCode` string properties. Use `CountryAlpha2Code.Parse(...)`, `CountryAlpha2Code.TryParse(...)`, or richer `ISOCodex.Countries` registry lookup at the boundary.
 
@@ -499,7 +502,7 @@ For public APIs or storage contracts that should expose scalar strings, map to a
 
 ## Country packages
 
-Country support is provided through additional packages. The current repository contains country packages for Great Britain, United States, Canada, Spain, Ireland, France, India, Brazil, Mexico, Germany, and Italy. This core package contains no country-specific rules by itself.
+Country support is provided through additional packages. The current repository contains country packages for Great Britain, United States, Canada, Spain, Ireland, France, India, Brazil, Mexico, Germany, Italy, and Czechia. This core package contains no country-specific rules by itself.
 
 ## Important behaviour
 
@@ -539,6 +542,15 @@ MIT
 - [ISOCodex.Addressing.India](packages/ISOCodex.Addressing.India.md)
 - [ISOCodex.Addressing.Ireland](packages/ISOCodex.Addressing.Ireland.md)
 - [ISOCodex.Addressing.Italy](packages/ISOCodex.Addressing.Italy.md)
+- [ISOCodex.Addressing.Czechia](packages/ISOCodex.Addressing.Czechia.md)
 - [ISOCodex.Addressing.Mexico](packages/ISOCodex.Addressing.Mexico.md)
 - [ISOCodex.Addressing.Spain](packages/ISOCodex.Addressing.Spain.md)
 - [ISOCodex.Addressing.UnitedStates](packages/ISOCodex.Addressing.UnitedStates.md)
+
+## Typed extensions (2.2.0 and later)
+
+Address remains sealed and retains its six-argument constructor. A seven-argument overload adds a required final `IAddressExtension? extension` parameter and a getter-only `Extension` property. Null is normal absence. The interface exposes `CountryAlpha2Code CountryCode { get; }`; implementations must keep all reachable state immutable.
+
+A supplied extension must match the address's current country or construction throws `ArgumentException` naming `extension`. GB and Czechia provide sealed typed components. Stock validators and the generic fallback ignore supplementary data. An application can require a recognised type separately. Consumers can register custom validators through existing APIs.
+
+All formatters ignore extension data. Existing lines control display; identifiers never rewrite lines, and profiles contain only common fields. See the [typed extension guide](https://github.com/AnthonyPWatts/ISOCodex.Addressing.Docs/blob/main/docs/address-extensions.md) and [Czechia package](https://github.com/AnthonyPWatts/ISOCodex.Addressing.Docs/blob/main/docs/packages/ISOCodex.Addressing.Czechia.md).

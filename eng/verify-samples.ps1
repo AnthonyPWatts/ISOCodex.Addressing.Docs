@@ -1,4 +1,6 @@
 # Requires PowerShell 7 and the .NET 10 SDK; Framework examples require Windows.
+param([string[]]$Sample)
+if ($Sample) { $Sample = @($Sample | ForEach-Object { $_ -split ',' }) }
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $repoRoot = Split-Path $PSScriptRoot -Parent
@@ -14,8 +16,13 @@ function Invoke-DotNet {
     if ($LASTEXITCODE -ne 0) { throw "dotnet $args failed ($LASTEXITCODE)." }
 }
 
-foreach ($project in Get-ChildItem (Join-Path $repoRoot 'samples') -Recurse -Filter '*.csproj' | Sort-Object FullName) {
+$projects = @(Get-ChildItem (Join-Path $repoRoot 'samples') -Recurse -Filter '*.csproj' | Sort-Object FullName)
+foreach ($name in $Sample) {
+    if ($name -notin $projects.BaseName) { throw "Unknown sample: $name" }
+}
+foreach ($project in $projects) {
     $name = $project.BaseName
+    if ($Sample -and $name -notin $Sample) { continue }
     [xml]$xml = Get-Content $project.FullName -Raw
     if ($xml.SelectNodes('//ProjectReference').Count) { throw "$name must use published packages only." }
     if ($name -eq 'FrameworkCompatibilityDemo') {
@@ -44,7 +51,11 @@ foreach ($project in Get-ChildItem (Join-Path $repoRoot 'samples') -Recurse -Fil
         $output = & $dotnet $dll
         if ($LASTEXITCODE -ne 0) { throw "$name failed." }
         $output | Set-Content (Join-Path $logs "$name.log")
-        if ($name -like 'Bulk*') {
+        if ($name -eq 'CountryAddressExtensionsDemo') {
+            if (($output -join "`n") -notmatch 'All extension, formatting and DTO round-trip assertions passed\.') {
+                throw 'The extension sample did not complete its executable assertions.'
+            }
+        } elseif ($name -like 'Bulk*') {
             $result = Join-Path $project.DirectoryName 'bin/Release/net10.0/Output/import-results.csv'
             if (-not (Test-Path $result) -or @(Import-Csv $result).Count -eq 0) { throw "$name produced no import results." }
         } elseif ($name -eq 'CountryLookup.Console' -and ($output -join "`n") -notmatch 'GB / GBR / 826') {
