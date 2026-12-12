@@ -1,16 +1,15 @@
 # ISOCodex.Addressing.Czechia
 
-**Unreleased: planned for 2.2.0.** Targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET. The package is not yet available from public feeds.
+Available from version 2.2.0. Targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET.
 
 ## Installation and registration
-
-Once 2.2.0 is published:
 
 ```powershell
 dotnet add package ISOCodex.Addressing.Czechia --version 2.2.0
 ```
 
 ```csharp
+using ISOCodex.Addressing;
 using ISOCodex.Addressing.Czechia;
 services.AddAddressing().AddCzechiaAddressing();
 ```

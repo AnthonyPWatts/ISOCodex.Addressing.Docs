@@ -1,6 +1,6 @@
 # ISOCodex.Addressing.Mexico
 
-Version 2.1.1 targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET, replacing the redundant `netstandard2.1` asset. The matching core requires ISOCodex.Countries 1.1.1 or later.
+This package targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET. The core library requires `ISOCodex.Countries` 1.1.1 or later.
 
 Mexico-specific extension package for `ISOCodex.Addressing`.
 
@@ -29,7 +29,8 @@ Validation is structural. It does not call external services and does not prove 
 
 ## Example
 
-`csharp
+```csharp
+using ISOCodex.Addressing;
 using ISOCodex.Countries;
 
 var address = new Address(

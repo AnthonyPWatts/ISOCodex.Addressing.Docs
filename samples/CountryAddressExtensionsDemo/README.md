@@ -1,33 +1,13 @@
 # Country address extensions demo
 
-**Unreleased: requires the planned 2.2.0 packages.** Keep this sample as draft work until core, GreatBritain and Czechia 2.2.0 are available on NuGet.org. It must not be merged while normal users cannot restore those versions. No package publication is performed by the sample or verification workflow.
+The example uses the core, Great Britain and Czechia packages from Addressing 2.2.0 on NuGet.org.
 
 This .NET 10 console application demonstrates ordinary addresses, optional typed GB/CZ components, structural validation, pattern matching, raw-input rejection, application-specific extension checks and formatting independence. All identifiers are synthetic; no relationship with a real address is asserted. After restore it runs offline, with no services or address datasets.
 
-Once the coordinated packages are published, run from the repository root:
+Run these commands from the repository root.
 
 ```powershell
 dotnet restore samples/CountryAddressExtensionsDemo --configfile NuGet.Config
-dotnet run --project samples/CountryAddressExtensionsDemo -c Release --no-restore
-```
-
-For development verification only, supply a temporary local feed containing all three 2.2.0 packages without changing the checked-in package references or NuGet configuration:
-
-```powershell
-$feed = Read-Host 'Absolute path to the local package feed'
-$cache = Join-Path ([IO.Path]::GetTempPath()) ('address-extension-demo-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $cache | Out-Null
-$feedXml = [Security.SecurityElement]::Escape($feed)
-@"
-<configuration><packageSources><clear />
-<add key="local" value="$feedXml" />
-<add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
-</packageSources><packageSourceMapping>
-<packageSource key="local"><package pattern="ISOCodex.Addressing*" /></packageSource>
-<packageSource key="nuget.org"><package pattern="*" /></packageSource>
-</packageSourceMapping></configuration>
-"@ | Set-Content (Join-Path $cache 'NuGet.Config')
-dotnet restore samples/CountryAddressExtensionsDemo --configfile (Join-Path $cache 'NuGet.Config') --packages (Join-Path $cache 'packages')
 dotnet run --project samples/CountryAddressExtensionsDemo -c Release --no-restore
 ```
 

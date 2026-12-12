@@ -2,17 +2,17 @@
 
 
   <ItemGroup>
-    <PackageReference Include="ISOCodex.Countries" Version="1.1.1" />
+    <PackageReference Include="ISOCodex.Countries" Version="1.1.2" />
   </ItemGroup>
 
 <ItemGroup>
-    <PackageReference Include="ISOCodex.Addressing" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.Canada" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.Spain" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.France" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.GreatBritain" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.Ireland" Version="2.1.1" />
-    <PackageReference Include="ISOCodex.Addressing.UnitedStates" Version="2.1.1" />
+    <PackageReference Include="ISOCodex.Addressing" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.Canada" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.Spain" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.France" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.GreatBritain" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.Ireland" Version="2.2.0" />
+    <PackageReference Include="ISOCodex.Addressing.UnitedStates" Version="2.2.0" />
   </ItemGroup>
 
   <PropertyGroup>

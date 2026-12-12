@@ -1,6 +1,6 @@
 # Typed address extensions
 
-**Unreleased: planned for 2.2.0.** These APIs and the Czechia package are development work. The current public release remains 2.1.1. The [runnable sample](../samples/CountryAddressExtensionsDemo/README.md) requires the coordinated 2.2.0 packages before it can restore from NuGet.org.
+Addressing 2.2.0 introduced typed extensions and the Czechia package. The [runnable example](../samples/CountryAddressExtensionsDemo/README.md) restores the core, Great Britain and Czechia packages directly from NuGet.org.
 
 An application may need a property identifier or national numbering components alongside a postal address. `Address.Extension` holds that supplementary data while the six common fields continue to describe the postal text. Construct `Address` directly; the original six-argument constructor remains available and sets `Extension` to null.
 

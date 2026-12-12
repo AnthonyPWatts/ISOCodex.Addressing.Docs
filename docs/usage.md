@@ -2,7 +2,7 @@
 
 # ISOCodex.Addressing
 
-Version 2.1.1 targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET, replacing the redundant `netstandard2.1` asset. The matching core requires ISOCodex.Countries 1.1.1 or later.
+This package targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET. The core library requires `ISOCodex.Countries` 1.1.1 or later.
 
 `ISOCodex.Addressing` provides a small .NET domain model for postal addresses plus registries for country-specific formatting, validation, and profile metadata supplied by country packages.
 
@@ -502,7 +502,7 @@ For public APIs or storage contracts that should expose scalar strings, map to a
 
 ## Country packages
 
-Country support is provided through additional packages. The current repository contains country packages for Great Britain, United States, Canada, Spain, Ireland, France, India, Brazil, Mexico, Germany, Italy, and (unreleased 2.2.0) Czechia. This core package contains no country-specific rules by itself.
+Country support is provided through additional packages. The current repository contains country packages for Great Britain, United States, Canada, Spain, Ireland, France, India, Brazil, Mexico, Germany, Italy, and Czechia. This core package contains no country-specific rules by itself.
 
 ## Important behaviour
 
@@ -542,12 +542,12 @@ MIT
 - [ISOCodex.Addressing.India](packages/ISOCodex.Addressing.India.md)
 - [ISOCodex.Addressing.Ireland](packages/ISOCodex.Addressing.Ireland.md)
 - [ISOCodex.Addressing.Italy](packages/ISOCodex.Addressing.Italy.md)
-- [ISOCodex.Addressing.Czechia — unreleased 2.2.0](packages/ISOCodex.Addressing.Czechia.md)
+- [ISOCodex.Addressing.Czechia](packages/ISOCodex.Addressing.Czechia.md)
 - [ISOCodex.Addressing.Mexico](packages/ISOCodex.Addressing.Mexico.md)
 - [ISOCodex.Addressing.Spain](packages/ISOCodex.Addressing.Spain.md)
 - [ISOCodex.Addressing.UnitedStates](packages/ISOCodex.Addressing.UnitedStates.md)
 
-## Typed extensions (unreleased 2.2.0)
+## Typed extensions (2.2.0 and later)
 
 Address remains sealed and retains its six-argument constructor. A seven-argument overload adds a required final `IAddressExtension? extension` parameter and a getter-only `Extension` property. Null is normal absence. The interface exposes `CountryAlpha2Code CountryCode { get; }`; implementations must keep all reachable state immutable.
 

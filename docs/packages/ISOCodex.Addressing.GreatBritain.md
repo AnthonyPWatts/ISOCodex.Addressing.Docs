@@ -1,6 +1,6 @@
 # ISOCodex.Addressing.GreatBritain
 
-Version 2.1.1 targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET, replacing the redundant `netstandard2.1` asset. The matching core requires ISOCodex.Countries 1.1.1 or later.
+This package targets `netstandard2.0` for .NET Framework 4.7.2+ and modern .NET. The core library requires `ISOCodex.Countries` 1.1.1 or later.
 
 Great Britain-specific extension package for `ISOCodex.Addressing`.
 
@@ -49,7 +49,7 @@ SW1A 2AA
 United Kingdom
 ```
 
-## Typed identifiers (unreleased 2.2.0)
+## Typed identifiers (2.2.0 and later)
 
 `GBAddressExtension(Uprn? uprn = null, Udprn? udprn = null)` supplies independent optional identifiers and a fixed GB country code (United Kingdom, including Northern Ireland). Both identifiers, either identifier, or neither are valid.
 
