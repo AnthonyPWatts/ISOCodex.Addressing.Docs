@@ -14,7 +14,7 @@ cd ISOCodex.Addressing.Docs
 dotnet run --project samples/DynamicAddressFormDemo --no-launch-profile --urls http://localhost:5001
 ```
 
-[Browse all runnable examples](samples/README.md). They use published NuGet packages and need no private repository access.
+[Browse all runnable examples](samples/README.md). The established examples use published NuGet packages. The new typed-extension example is explicitly marked unreleased and awaits the 2.2.0 packages.
 
 Open [the address form](http://localhost:5001/?CountryCode=ES&SampleId=es-valid) and switch between the supplied scenarios.
 
@@ -30,12 +30,15 @@ dotnet add package ISOCodex.Addressing --version 2.1.1
 
 - Shared country identity from ISOCodex.Countries.
 - Structured validation issues, country-specific formatting and form metadata.
-- Country packs for Brazil, Canada, France, Germany, Great Britain, India, Ireland, Italy, Mexico, Spain and the United States.
+- Released country packs for Brazil, Canada, France, Germany, Great Britain, India, Ireland, Italy, Mexico, Spain and the United States.
+- Unreleased 2.2.0 adds Czechia and typed GB/CZ supplementary components, bringing the family to 12 country packs plus core.
 - Validation of documented address rules; no claim of delivery verification.
 
 ## Documentation
 
 - [Consumer guide](docs/usage.md)
+- [Typed address extensions — unreleased 2.2.0](docs/address-extensions.md)
+- [Czechia package — unreleased 2.2.0](docs/packages/ISOCodex.Addressing.Czechia.md)
 - [Framework compatibility and verification](docs/compatibility.md)
 - [Release notes](CHANGELOG.md)
 - [Questions, bug reports and feature requests](https://github.com/AnthonyPWatts/ISOCodex.Addressing.Docs/issues)

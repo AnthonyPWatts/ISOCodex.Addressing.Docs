@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0 (unreleased)
+
+- Added optional immutable country-specific Address.Extension data while retaining the original six-argument constructor.
+- Added GB UPRN/UDPRN value objects and the Czechia pack with RÚIAN address-point IDs, house-number kinds and orientation components.
+- Changed the unreleased preview so unfamiliar same-country extensions no longer trigger `Address.Extension.Unsupported`. Applications relying on that rejection can call `AddressValidationIssues.AddUnsupportedExtensionIssue` explicitly. Postal lines still control display.
+- Kept netstandard2.0 and the .NET Framework 4.7.2+ floor. The package family now contains 13 packages.
+- Documented direct System.Text.Json limitations and explicit application-owned DTO mapping. Two public Address constructors prevent default deserialisation; concrete extension fields require mapping.
+
+
 ## 2.1.1 - 2026-09-19
 
 - Updated NuGet project and package README links to the public documentation repository.

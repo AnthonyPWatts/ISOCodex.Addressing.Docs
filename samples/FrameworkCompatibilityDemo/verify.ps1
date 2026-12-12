@@ -4,7 +4,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 if (-not $IsWindows) { throw 'This demo must execute on Windows.' }
 
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$runRoot = Join-Path $repoRoot ('artifacts/framework-demo/' + [guid]::NewGuid().ToString('N'))
+$runRoot = Join-Path $repoRoot ('artifacts/framework-demo/' + [guid]::NewGuid().ToString('N').Substring(0, 12))
 $consumer = Join-Path $runRoot 'consumer'
 $probe = Join-Path $runRoot 'net46-probe'
 $packages = Join-Path $runRoot 'packages'
